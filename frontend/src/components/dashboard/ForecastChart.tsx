@@ -100,7 +100,7 @@ export default function ForecastChart() {
             <YAxis tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 9 }} tickLine={false} tickFormatter={fmtTick} />
             <Tooltip
               contentStyle={tooltipStyle}
-              formatter={(v: number | null, name: string) => v !== null ? [`$${v.toLocaleString()}`, name] : [null, name]}
+              formatter={(v: unknown, name: string) => typeof v === 'number' ? [`$${v.toLocaleString()}`, name] : [`${v}`, name]}
             />
             {dividerMonth && (
               <ReferenceLine x={dividerMonth} stroke="rgba(255,255,255,0.2)" strokeDasharray="4 4" />
