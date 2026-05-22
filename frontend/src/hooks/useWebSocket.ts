@@ -3,7 +3,14 @@ import { useEffect, useRef, useCallback } from 'react'
 import { useAgentStore } from '@/store/useAgentStore'
 import type { WSMessage, AgentMessage, WorkflowStatus, KPIUpdate, ChartUpdate } from '@/types'
 
-const WS_URL = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8000/ws'
+// Auto-upgrade to wss:// in production (when API URL is https://)
+function resolveWsUrl(): string {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+  const wsUrl = process.env.NEXT_PUBLIC_WS_URL
+  if (wsUrl) return wsUrl
+  return apiUrl.replace(/^https:\/\//, 'wss://').replace(/^http:\/\//, 'ws://') + '/ws'
+}
+const WS_URL = resolveWsUrl()
 const RECONNECT_INTERVAL_MS = 3000
 
 export function useWebSocket() {
