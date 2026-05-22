@@ -1,120 +1,179 @@
-# AgentOS — Autonomous AI Business Intelligence Operating System
+# 🤖 AgentOS — Autonomous AI Business Intelligence OS
 
-> **Your AI Analytics Company — Running Live**
+> **Upload an Excel file → Watch 12 AI agents analyze your data live → Get a full executive report in 60 seconds.**
 
-Upload an Excel sales file → 12 specialized AI agents wake up, analyze your data, generate Power BI-style dashboards, predict trends, explain WHY things happened, and deliver a live executive report.
+<div align="center">
 
----
+### 🚀 [Live Demo → agent-os-rose.vercel.app](https://agent-os-rose.vercel.app)
 
-## Quick Start (Windows 11)
+![Next.js](https://img.shields.io/badge/Next.js_14-black?style=for-the-badge&logo=next.js)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python_3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Anthropic](https://img.shields.io/badge/Claude_AI-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-black?style=for-the-badge&logo=vercel)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
 
-### Prerequisites
-- Python 3.12
-- Node.js 20 LTS
-- An Anthropic API key
-
-### 1. Add your API key
-
-Edit `backend/.env`:
-```
-ANTHROPIC_API_KEY=sk-ant-xxxxx
-```
-
-### 2. Backend setup
-
-```powershell
-cd C:\Users\maa\Desktop\AgentOS\backend
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-### 3. Frontend setup
-
-```powershell
-cd C:\Users\maa\Desktop\AgentOS\frontend
-npm install
-```
-
-### 4. Run backend (terminal 1)
-
-```powershell
-cd C:\Users\maa\Desktop\AgentOS\backend
-.\venv\Scripts\Activate.ps1
-python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
-```
-
-### 5. Run frontend (terminal 2)
-
-```powershell
-cd C:\Users\maa\Desktop\AgentOS\frontend
-npm run dev
-```
-
-### 6. Open browser
-
-```
-http://localhost:3000
-```
+</div>
 
 ---
 
-## How It Works
+## What It Does
 
-1. Click **Upload File** in the top navbar
-2. Select your `.xlsx` or `.csv` sales file
-3. Watch all 12 agents activate in the Live Agent Chat panel
-4. Charts and KPI cards populate in real time as each agent completes
-5. After ~30–60 seconds, receive your Executive Report
-6. Use the **Copilot Agent** at the bottom to ask questions about your data
+AgentOS is a full-stack autonomous AI system where **12 specialized AI agents** collaborate in real time to analyze business sales data — like having an entire analytics team work on your data in under a minute.
+
+| What you do | What AgentOS does |
+|-------------|-------------------|
+| Upload any `.xlsx` or `.csv` sales file | 12 agents wake up and start processing |
+| Watch the Live Agent Chat panel | See every agent thinking, delegating, reporting |
+| Wait ~60 seconds | Get KPI cards, 5 charts, AI insights, forecasts |
+| Ask follow-up questions | Copilot Agent answers with full data context |
 
 ---
 
-## The 12 Agents
+## The 12 AI Agents
 
-| Agent | Role |
-|-------|------|
-| Supervisor | Orchestrates the entire workflow |
-| Data Collector | Auto-detects schema and column types |
-| Data Cleaner | Removes dupes, fixes nulls, quality score |
-| SQL Agent | Runs aggregations (groupby, rankings, filters) |
-| Statistical | MoM/YoY growth, margins, KPI computation |
-| Forecasting | 3-month prediction with confidence bands |
-| Insight AI | Claude API — explains WHY trends happened |
-| Visualization | Builds all 5 chart configs |
-| Recommendation | Claude API — 3-5 business actions with ROI |
-| Executive | Claude API — final C-level report |
-| Validation | Verifies outputs, stamps approval |
-| Copilot | Q&A with full data context |
+Each agent is a real Python class with its own logic, broadcasting live messages via WebSocket:
+
+| # | Agent | What it does |
+|---|-------|-------------|
+| 1 | **Supervisor** | Orchestrates the pipeline, delegates tasks |
+| 2 | **Data Collector** | Auto-detects schema — finds date, revenue, region, category columns |
+| 3 | **Data Cleaner** | Removes duplicates, fixes nulls, reports quality score |
+| 4 | **SQL Agent** | Runs Pandas aggregations — groupby, rankings, regional splits |
+| 5 | **Statistical** | Computes MoM/YoY growth, profit margins, trend analysis |
+| 6 | **Forecasting** | Predicts next 3 months using linear regression + seasonal decomposition |
+| 7 | **Insight AI** | Calls Claude API — explains WHY trends happened with real numbers |
+| 8 | **Visualization** | Builds 5 chart configs: trend, regional, donut, forecast, top products |
+| 9 | **Recommendation** | Calls Claude API — 3-5 business actions with expected ROI % |
+| 10 | **Executive** | Calls Claude API — writes board-ready executive report |
+| 11 | **Validation** | Verifies mathematical accuracy, stamps final output |
+| 12 | **Copilot** | Live Q&A — ask anything about your data after analysis |
 
 ---
 
 ## Tech Stack
 
-- **Backend**: FastAPI, Python 3.12, Anthropic SDK, Pandas, SQLite
-- **Frontend**: Next.js 14, React 18, TailwindCSS, Framer Motion, Recharts, Zustand
-- **Real-time**: Native WebSockets (FastAPI)
-- **AI**: Claude claude-sonnet-4-5 (Insight, Recommendation, Executive, Copilot agents)
+### Frontend
+- **Next.js 14** (App Router) + **React 18** + **TypeScript**
+- **TailwindCSS** — dark glassmorphism UI
+- **Framer Motion** — all state change animations
+- **Recharts** — 5 live dashboard charts
+- **Zustand** — global state for all 12 agents
+- **WebSocket** — real-time agent message streaming
+
+### Backend
+- **FastAPI** + **Python 3.12**
+- **Anthropic Claude API** (`claude-sonnet-4-5`) — Insight, Recommendation, Executive, Copilot agents
+- **LangGraph** — agent workflow orchestration
+- **Pandas** + **NumPy** + **SciPy** — data processing and forecasting
+- **SQLite** + **SQLAlchemy** — sessions, messages, results persistence
+- **WebSockets** — live broadcast to all connected clients
+
+### Infrastructure
+- **Frontend** → Vercel (auto-deploy from GitHub)
+- **Backend** → Render (Python web service)
+
+---
+
+## Architecture
+
+```
+User uploads Excel/CSV
+        ↓
+ FastAPI /api/upload
+        ↓
+ Background workflow starts
+        ↓
+[Supervisor] → [Data Collector] → [Data Cleaner] → [SQL Agent]
+     → [Statistical] → [Forecasting] → [Insight AI (Claude)]
+          → [Visualization] → [Recommendation (Claude)]
+               → [Executive Report (Claude)] → [Validation]
+                         ↓
+              WebSocket broadcasts every step live
+                         ↓
+              Dashboard fully populated
+                         ↓
+              Copilot Agent unlocked for Q&A
+```
+
+---
+
+## Run Locally
+
+### Prerequisites
+- Python 3.12, Node.js 20, Anthropic API key
+
+### Backend
+```powershell
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# Add your API key to backend/.env
+# ANTHROPIC_API_KEY=sk-ant-...
+
+uvicorn main:app --reload --port 8000
+```
+
+### Frontend
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open **http://localhost:3000**
+
+---
+
+## Project Structure
+
+```
+AgentOS/
+├── backend/
+│   ├── main.py                    # FastAPI app + WebSocket endpoint
+│   ├── app/
+│   │   ├── agents/                # All 12 agent classes
+│   │   │   ├── base_agent.py      # BaseAgent with Claude API + WS broadcasting
+│   │   │   ├── supervisor_agent.py
+│   │   │   ├── insight_agent.py   # Claude API → WHY explanations
+│   │   │   ├── recommendation_agent.py  # Claude API → business actions
+│   │   │   ├── executive_agent.py # Claude API → executive report
+│   │   │   ├── copilot_agent.py   # Claude API → Q&A with full context
+│   │   │   └── ...9 more agents
+│   │   ├── workflows/
+│   │   │   └── orchestrator.py    # LangGraph pipeline runner
+│   │   ├── api/                   # Upload, workflow, results, copilot endpoints
+│   │   ├── websocket/
+│   │   │   └── manager.py         # Broadcast manager for live updates
+│   │   └── database.py            # SQLite schema
+└── frontend/
+    ├── src/
+    │   ├── app/dashboard/         # Main dashboard page
+    │   ├── components/
+    │   │   ├── agents/            # AgentChatPanel, AgentMessage
+    │   │   ├── dashboard/         # KPICards, Charts, Insights, ExecutiveReport
+    │   │   ├── layout/            # Navbar, LeftSidebar, RightPanel
+    │   │   └── copilot/           # CopilotChat
+    │   ├── store/useAgentStore.ts  # Zustand store
+    │   └── hooks/useWebSocket.ts  # Auto-reconnecting WS hook
+```
 
 ---
 
 ## API Endpoints
 
-| Method | Path | Description |
-|--------|------|-------------|
-| POST | `/api/upload` | Upload Excel/CSV file |
-| GET | `/api/workflow/status/{session_id}` | Workflow progress |
-| GET | `/api/results/{session_id}` | Full results JSON |
-| POST | `/api/copilot/chat` | Chat with Copilot Agent |
-| WS | `/ws` | WebSocket live updates |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/api/upload` | Upload Excel/CSV, triggers agent pipeline |
+| `GET` | `/api/results/{session_id}` | Full dashboard data |
+| `GET` | `/api/workflow/status/{session_id}` | Live pipeline progress |
+| `POST` | `/api/copilot/chat` | Chat with Copilot Agent |
+| `WS` | `/ws` | WebSocket — live agent messages |
 
 ---
 
-## Supported Excel Formats
-
-The system auto-detects columns by name. Works best with files containing:
-- A date column (Order Date, Date, Period, Month...)
-- A revenue column (Sales, Revenue, Amount, Total...)
-- Optional: Region, Category, Product, Profit, Customer columns
-
-If columns can't be detected automatically, the system uses the first date and numeric columns as fallbacks.
+<div align="center">
+Built with FastAPI · Next.js · Anthropic Claude · WebSockets
+</div>
